@@ -34,18 +34,13 @@ jobs:
           key: cloud189-token-${{ hashFiles('.token/*.json') }}
           restore-keys: cloud189-token-
 
-      - name: 🔧 Init secrets
-        uses: shine1594/secrets-to-env-action@v1.7.0
-        with:
-          secrets: ${{ toJSON(secrets) }}
-          secrets_env: production
-          prefix_prod: ""
-          file_name_prod: .env
-
       - name: 📡 Init dependencies
         run: npm install
 
       - name: 🚀 Run
+        env:
+          TY_ACCOUNTS: ${{ secrets.TY_ACCOUNTS }}
+          PUSH_PLUS_TOKEN: ${{ secrets.PUSH_PLUS_TOKEN }}
         run: npm start
 
       - name: 🔑 Compute token hash
